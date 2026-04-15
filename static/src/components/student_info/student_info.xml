@@ -1,0 +1,33 @@
+<templates xml:space="preserve">
+    <t t-name="owl.StudentInfo" owl="1">
+        <div class="student-info-container">
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6">
+                    <button class="btn btn-primary">New</button>
+                </div>
+            </div>
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.studentList" t-as="student" t-key="student.id">
+                                <td>
+                                    <span t-esc="student.name"/>
+                                </td>
+                                <td>
+                                    <span t-esc="student.status" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

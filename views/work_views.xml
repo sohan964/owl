@@ -1,0 +1,45 @@
+<odoo>
+    <record id="view_work_tree" model="ir.ui.view">
+        <field name="name">work.status.tree</field>
+        <field name="model">work.status</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="is_done"/>
+            </list>
+        </field>
+    </record>
+    <!-- Form View -->
+     <record id="view_work_form" model="ir.ui.view">
+        <field name="name">work.status.form</field>
+        <field name="model">work.status</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="is_done"/>
+
+                        <!-- BUTTON TO OPEN MODAL -->
+                        <button name="open_work_dialog"
+                                type="object"
+                                string="Mark Work Done"
+                                class="btn-primary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Action -->
+    <record id="action_work_status" model="ir.actions.act_window">
+        <field name="name">Work Status</field>
+        <field name="res_model">work.status</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <!-- Menu -->
+    <menuitem id="menu_owl_tutorial_root" name="Work"/>
+    <menuitem id="menu_work_status"
+              name="Work Status"
+              parent="menu_owl_tutorial_root"
+              action="action_work_status"/>
+</odoo>

@@ -26,6 +26,8 @@
             'owl/static/src/components/**/*.js',
             'owl/static/src/components/**/*.scss',
             'owl/static/src/components/**/*.xml',
+            # 'owl/static/node_modules/moment/moment.js'
+            
         ],
     },
 }  
